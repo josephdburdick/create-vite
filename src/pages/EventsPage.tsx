@@ -11,29 +11,36 @@ const DatePage = () => {
 	const [data, setData] = useState<Day[] | null>(null);
 	const [error, setError] = useState<string | null>(null);
 
+	const [isLoading, setIsLoading] = useState<boolean>(false);
+
 	useEffect(() => {
 		const getData = async () => {
+			setIsLoading(true);
 			try {
 				const weekData = await getWeekData();
 				if (!weekData) throw new Error('Could not get data');
+
+				console.log({ weekData });
+
+				setData(weekData);
 			} catch (err) {
 				if (err instanceof Error) {
 					setError('Unknown Error');
 					return;
 				}
 
-				setError(err.message);
+				setError((err as Error).message);
+			} finally {
+				setIsLoading(false);
 			}
 		};
 
 		getData();
 	}, []);
 
-	const days = data.days;
-
 	return (
 		<div className="space-y-4 p-6">
-			<EventSelect data={data} />
+			<EventSelect data={data ?? []} />
 
 			<nav>
 				<Link to="/" className="text-primary underline-offset-4 hover:underline">
