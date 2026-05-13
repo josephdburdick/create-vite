@@ -1,5 +1,5 @@
 import type { ChangeEvent } from 'react';
-import { Input } from './ui/input';
+import { Input } from '@/components/ui/input';
 
 type EventSearchInputProps = React.DetailedHTMLProps<
 	React.InputHTMLAttributes<HTMLInputElement>,

@@ -40,7 +40,7 @@ const DatePage = () => {
 
 	return (
 		<div className="space-y-4 p-6">
-			<EventSelect data={data ?? []} />
+			<EventSelect isLoading={isLoading} data={data ?? []} />
 
 			<nav>
 				<Link to="/" className="text-primary underline-offset-4 hover:underline">
